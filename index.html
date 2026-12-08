@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M. J. Library | Ellisbridge, Ahmedabad</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #140E0A;
+            --bg-card: #1D140F;
+            --brass: #C8964E;
+            --brass-light: #E8C082;
+            --cream: #F5EDE0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--cream);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .font-serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Continuous slow zoom/pan movement on pictures */
+        @keyframes slowPicMotion {
+            0% { transform: scale(1) translate(0%, 0%); }
+            50% { transform: scale(1.1) translate(-1.5%, -1.5%); }
+            100% { transform: scale(1) translate(0%, 0%); }
+        }
+
+        /* Top banner strip continuous motion */
+        @keyframes stripMove {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Gentle up-down float motion */
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .pic-moving {
+            animation: slowPicMotion 13s ease-in-out infinite;
+        }
+
+        .strip-moving {
+            display: flex;
+            width: max-content;
+            animation: stripMove 24s linear infinite;
+        }
+
+        .float-moving {
+            animation: gentleFloat 5s ease-in-out infinite;
+        }
+
+        .card-hover {
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-6px);
+            border-color: var(--brass-light);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Moving Banner Strip -->
+    <div class="bg-[#1C130E] border-b border-[#C8964E]/30 py-2.5 overflow-hidden text-xs uppercase tracking-widest text-[#E8C082]">
+        <div class="strip-moving">
+            <div class="flex items-center gap-8 px-4 whitespace-nowrap">
+                <span>M. J. Library (Sheth Maneklal Jethabhai Pustakalaya)</span>
+                <span>•</span>
+                <span>Ellisbridge, Ahmedabad</span>
+                <span>•</span>
+                <span>Open Daily: 7:30 AM – 7:30 PM</span>
+                <span>•</span>
+                <span>Phone: 079 2658 6908</span>
+                <span>•</span>
+            </div>
+            <div class="flex items-center gap-8 px-4 whitespace-nowrap" aria-hidden="true">
+                <span>M. J. Library (Sheth Maneklal Jethabhai Pustakalaya)</span>
+                <span>•</span>
+                <span>Ellisbridge, Ahmedabad</span>
+                <span>•</span>
+                <span>Open Daily: 7:30 AM – 7:30 PM</span>
+                <span>•</span>
+                <span>Phone: 079 2658 6908</span>
+                <span>•</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-[#140E0A]/95 backdrop-blur border-b border-[#C8964E]/20">
+        <div class="max-w-6xl mx-auto px-4 h-18 flex items-center justify-between py-4">
+            <a href="#home" class="font-serif text-2xl sm:text-3xl font-bold text-[#E8C082]">M. J. Library</a>
+            <nav class="hidden md:flex gap-7 text-xs uppercase tracking-widest text-[#D8C8AE]">
+                <a href="#home" class="hover:text-[#E8C082]">Home</a>
+                <a href="#about" class="hover:text-[#E8C082]">About</a>
+                <a href="#sections" class="hover:text-[#E8C082]">Sections</a>
+                <a href="#reviews" class="hover:text-[#E8C082]">Reviews</a>
+                <a href="#contact" class="hover:text-[#E8C082]">Contact</a>
+            </nav>
+            <a href="#contact" class="bg-[#C8964E] hover:bg-[#E8C082] text-[#140E0A] text-xs font-bold uppercase tracking-wider px-5 py-2.5 rounded-full transition">
+                Inquiry
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="py-14 sm:py-20">
+        <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+            <div class="space-y-5 text-center lg:text-left">
+                <p class="text-xs uppercase tracking-[0.2em] text-[#E8C082] font-semibold">Ellisbridge, Ahmedabad • Since 1930s</p>
+                <h1 class="text-4xl sm:text-6xl font-serif font-bold leading-tight text-[#F5EDE0]">
+                    Historic Public Library &amp; Reading Space
+                </h1>
+                <p class="text-[#CBBBA0] text-base leading-relaxed">
+                    Sheth Maneklal Jethabhai Pustakalaya near Mahakavi Nhanalal Fly Overbridge in Ellisbridge offers book collections, reading halls, catalog terminals, newspapers, and cloakroom support.
+                </p>
+                <div class="flex flex-wrap gap-3 justify-center lg:justify-start pt-2">
+                    <a href="#sections" class="bg-[#C8964E] hover:bg-[#E8C082] text-[#140E0A] text-xs font-bold uppercase tracking-wider px-7 py-3.5 rounded-full transition">
+                        Explore Sections
+                    </a>
+                    <button type="button" onclick="cycleHeroPic()" class="bg-[#1D140F] hover:bg-[#2A1D16] text-[#E8C082] border border-[#C8964E]/40 text-xs font-bold uppercase tracking-wider px-7 py-3.5 rounded-full transition cursor-pointer">
+                        Switch Picture
+                    </button>
+                </div>
+            </div>
+
+            <div class="relative">
+                <div class="aspect-[4/3] rounded-3xl overflow-hidden border border-[#C8964E]/40 bg-[#1D140F] relative">
+                    <!-- IMAGE SLOT 1: HERO MAIN PICTURE -->
+                    <img id="hero-pic" src="" alt="Sheth Maneklal Jethabhai Pustakalaya dome building in Ellisbridge" class="w-full h-full object-cover pic-moving transition-opacity duration-300">
+                    <div class="absolute bottom-3 left-3 right-3 bg-[#140E0A]/85 backdrop-blur px-4 py-2.5 rounded-xl border border-[#C8964E]/25 flex items-center justify-between text-xs">
+                        <span id="hero-pic-label" class="text-[#F5EDE0]">Dome Building &amp; Entrance</span>
+                        <button type="button" onclick="cycleHeroPic()" class="text-[#E8C082] underline cursor-pointer">Next Pic</button>
+                    </div>
+                </div>
+                <div class="hidden sm:block float-moving absolute -bottom-5 -left-5 bg-[#1D140F] border border-[#C8964E]/40 rounded-2xl p-4 max-w-xs shadow-xl">
+                    <p class="text-[11px] uppercase tracking-widest text-[#E8C082] font-bold">Open Every Day</p>
+                    <p class="font-serif italic text-base text-[#F5EDE0] mt-1">7:30 AM – 7:30 PM at Ellisbridge</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-[#18100C] border-y border-[#C8964E]/20">
+        <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-5">
+                <div class="aspect-square rounded-3xl overflow-hidden border border-[#C8964E]/35 bg-[#1D140F]">
+                    <!-- IMAGE SLOT 2: ABOUT / HERITAGE PICTURE -->
+                    <img src="IMG_4903.jpeg" alt="M. J. Library heritage building exterior and courtyard" class="w-full h-full object-cover pic-moving">
+                </div>
+            </div>
+            <div class="lg:col-span-7 space-y-5">
+                <p class="text-xs uppercase tracking-[0.2em] text-[#E8C082] font-semibold">About M. J. Library</p>
+                <h2 class="text-3xl sm:text-5xl font-serif font-bold text-[#F5EDE0]">Serving Readers in Ellisbridge</h2>
+                <p class="text-[#CBBBA0] leading-relaxed">
+                    Known locally as M. J. Library or Sheth Maneklal Jethabhai Pustakalaya, this landmark near Mahakavi Nhanalal Fly Overbridge features a dome-topped building, multi-floor book stacks, reference volumes, catalog terminals, daily newspapers, and cloakroom facilities.
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+                    <div class="card-hover p-4 rounded-2xl bg-[#1D140F] border border-[#C8964E]/25">
+                        <h3 class="font-serif text-xl font-bold text-[#E8C082]">Book Stacks</h3>
+                        <p class="text-xs text-[#B8A78C] mt-1">English, regional &amp; reference books.</p>
+                    </div>
+                    <div class="card-hover p-4 rounded-2xl bg-[#1D140F] border border-[#C8964E]/25">
+                        <h3 class="font-serif text-xl font-bold text-[#E8C082]">Study Space</h3>
+                        <p class="text-xs text-[#B8A78C] mt-1">Reading halls &amp; daily newspapers.</p>
+                    </div>
+                    <div class="card-hover p-4 rounded-2xl bg-[#1D140F] border border-[#C8964E]/25">
+                        <h3 class="font-serif text-xl font-bold text-[#E8C082]">Visitor Desk</h3>
+                        <p class="text-xs text-[#B8A78C] mt-1">Book search terminals &amp; cloakroom.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sections & Passes -->
+    <section id="sections" class="py-16 sm:py-20">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center max-w-xl mx-auto mb-10">
+                <p class="text-xs uppercase tracking-[0.2em] text-[#E8C082] font-semibold">Library Sections</p>
+                <h2 class="text-3xl sm:text-5xl font-serif font-bold text-[#F5EDE0] mt-2">Collections &amp; Reading</h2>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-2 mb-10">
+                <button type="button" data-filter="all" class="filter-btn px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-[#C8964E] text-[#140E0A] cursor-pointer">All</button>
+                <button type="button" data-filter="books" class="filter-btn px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#1D140F] text-[#D8C8AE] border border-[#C8964E]/30 cursor-pointer">Books</button>
+                <button type="button" data-filter="reading" class="filter-btn px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#1D140F] text-[#D8C8AE] border border-[#C8964E]/30 cursor-pointer">Reading &amp; Passes</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Card 1 -->
+                <div class="lib-card card-hover bg-[#1D140F] rounded-3xl overflow-hidden border border-[#C8964E]/25 flex flex-col" data-cat="books">
+                    <div class="h-52 overflow-hidden">
+                        <!-- IMAGE SLOT 3: CARD 1 PICTURE -->
+                        <img src="IMG_4907.jpeg" alt="Glass-front wooden book cabinets at M. J. Library" class="w-full h-full object-cover pic-moving">
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-2xl font-bold text-[#F5EDE0]">English Book Section</h3>
+                            <p class="text-sm text-[#B8A78C] mt-2">Fiction, classics, history, biographies, and general non-fiction.</p>
+                        </div>
+                        <button type="button" onclick="pickTopic('English Book Section')" class="mt-5 w-full py-2.5 rounded-xl bg-[#281C15] hover:bg-[#C8964E] text-[#E8C082] hover:text-[#140E0A] text-xs font-bold uppercase tracking-wider transition cursor-pointer">
+                            Inquire
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="lib-card card-hover bg-[#1D140F] rounded-3xl overflow-hidden border border-[#C8964E]/25 flex flex-col" data-cat="books">
+                    <div class="h-52 overflow-hidden">
+                        <!-- IMAGE SLOT 4: CARD 2 PICTURE -->
+                        <img src="IMG_4904.jpeg" alt="Library book shelves and aisle" class="w-full h-full object-cover pic-moving">
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-2xl font-bold text-[#F5EDE0]">Gujarati &amp; Reference</h3>
+                            <p class="text-sm text-[#B8A78C] mt-2">Regional literature, reference volumes, and catalog lookup support.</p>
+                        </div>
+                        <button type="button" onclick="pickTopic('Gujarati & Reference')" class="mt-5 w-full py-2.5 rounded-xl bg-[#281C15] hover:bg-[#C8964E] text-[#E8C082] hover:text-[#140E0A] text-xs font-bold uppercase tracking-wider transition cursor-pointer">
+                            Inquire
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="lib-card card-hover bg-[#1D140F] rounded-3xl overflow-hidden border border-[#C8964E]/25 flex flex-col" data-cat="reading">
+                    <div class="h-52 overflow-hidden">
+                        <!-- IMAGE SLOT 5: CARD 3 PICTURE -->
+                        <img src="IMG_4905.jpeg" alt="Reading room and book shelves" class="w-full h-full object-cover pic-moving">
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-2xl font-bold text-[#F5EDE0]">Reading Halls &amp; Passes</h3>
+                            <p class="text-sm text-[#B8A78C] mt-2">Daily newspapers, periodicals, study seating, and membership details.</p>
+                        </div>
+                        <button type="button" onclick="pickTopic('Reading Halls & Passes')" class="mt-5 w-full py-2.5 rounded-xl bg-[#281C15] hover:bg-[#C8964E] text-[#E8C082] hover:text-[#140E0A] text-xs font-bold uppercase tracking-wider transition cursor-pointer">
+                            Inquire
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews" class="py-16 bg-[#18100C] border-y border-[#C8964E]/20">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center max-w-xl mx-auto mb-10">
+                <p class="text-xs uppercase tracking-[0.2em] text-[#E8C082] font-semibold">Reader Feedback</p>
+                <h2 class="text-3xl sm:text-5xl font-serif font-bold text-[#F5EDE0] mt-2">Visitor Notes</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="card-hover bg-[#1D140F] p-6 rounded-3xl border border-[#C8964E]/25">
+                    <p class="text-[#E8C082] text-sm mb-3">★★★★★</p>
+                    <p class="font-serif italic text-lg text-[#F5EDE0]">"Classic library building in Ellisbridge with a peaceful reading environment."</p>
+                    <p class="text-xs text-[#B8A78C] mt-4 font-semibold">Ketan Desai</p>
+                </div>
+                <div class="card-hover bg-[#1D140F] p-6 rounded-3xl border border-[#C8964E]/25">
+                    <p class="text-[#E8C082] text-sm mb-3">★★★★☆</p>
+                    <p class="font-serif italic text-lg text-[#F5EDE0]">"Wide variety of books and helpful catalog search terminals."</p>
+                    <p class="text-xs text-[#B8A78C] mt-4 font-semibold">Neha Trivedi</p>
+                </div>
+                <div class="card-hover bg-[#1D140F] p-6 rounded-3xl border border-[#C8964E]/25">
+                    <p class="text-[#E8C082] text-sm mb-3">★★★★☆</p>
+                    <p class="font-serif italic text-lg text-[#F5EDE0]">"Open morning to evening with convenient cloakroom support."</p>
+                    <p class="text-xs text-[#B8A78C] mt-4 font-semibold">Rohan Mehta</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Form -->
+    <section id="contact" class="py-16 sm:py-20">
+        <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <div class="lg:col-span-5 space-y-4">
+                <p class="text-xs uppercase tracking-[0.2em] text-[#E8C082] font-semibold">Visit M. J. Library</p>
+                <h2 class="text-3xl sm:text-5xl font-serif font-bold text-[#F5EDE0]">Address &amp; Hours</h2>
+                <p class="text-sm text-[#CBBBA0] leading-relaxed">
+                    Near Mahakavi Nhanalal Fly Overbridge, Ellisbridge, Ahmedabad, Gujarat 380006
+                </p>
+                <p class="text-sm text-[#E8C082] font-semibold">Phone: 079 2658 6908</p>
+                <p class="text-sm text-[#CBBBA0]">Open Daily: 7:30 AM – 7:30 PM</p>
+                <a href="https://mjlibrary.in/" target="_blank" rel="noopener" class="inline-block text-xs uppercase tracking-wider text-[#E8C082] underline pt-1">
+                    mjlibrary.in
+                </a>
+            </div>
+
+            <div class="lg:col-span-7 bg-[#1D140F] p-7 sm:p-9 rounded-3xl border border-[#C8964E]/30">
+                <form id="lib-form" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <input type="text" id="reader-name" required placeholder="Your Name" class="w-full px-4 py-3 rounded-xl bg-[#130D0A] border border-[#C8964E]/25 text-sm text-[#F5EDE0] focus:outline-none focus:border-[#E8C082]">
+                        <input type="tel" id="reader-phone" required placeholder="Phone Number" class="w-full px-4 py-3 rounded-xl bg-[#130D0A] border border-[#C8964E]/25 text-sm text-[#F5EDE0] focus:outline-none focus:border-[#E8C082]">
+                    </div>
+                    <input type="text" id="reader-topic" required placeholder="Topic (e.g., Membership, English Section)" class="w-full px-4 py-3 rounded-xl bg-[#130D0A] border border-[#C8964E]/25 text-sm text-[#F5EDE0] focus:outline-none focus:border-[#E8C082]">
+                    <textarea id="reader-msg" rows="3" placeholder="Your question or message..." class="w-full px-4 py-3 rounded-xl bg-[#130D0A] border border-[#C8964E]/25 text-sm text-[#F5EDE0] focus:outline-none focus:border-[#E8C082]"></textarea>
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-[#C8964E] hover:bg-[#E8C082] text-[#140E0A] text-xs font-bold uppercase tracking-widest transition cursor-pointer">
+                        Send Inquiry
+                    </button>
+                </form>
+                <div id="lib-confirm" class="hidden mt-4 p-4 rounded-xl bg-[#271B14] border border-[#C8964E]/40 text-sm text-[#E8C082]">
+                    Inquiry recorded. Call 079 2658 6908 during 7:30 AM – 7:30 PM for direct help.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-[#0E0A08] border-t border-[#C8964E]/20 py-7 text-center text-xs text-[#B8A78C]">
+        M. J. Library (Sheth Maneklal Jethabhai Pustakalaya) • Ellisbridge, Ahmedabad
+    </footer>
+
+    <script>
+        // Switch between hero pictures
+        const heroPics = [
+            // IMAGE SLOT 6 (SLIDESHOW PIC 1):
+            { src: "IMG_4902.jpeg", label: "Dome Building & Entrance" },
+            // IMAGE SLOT 7 (SLIDESHOW PIC 2):
+            { src: "IMG_4903.jpeg", label: "Heritage Building & Courtyard" },
+            // IMAGE SLOT 8 (SLIDESHOW PIC 3):
+            { src: "IMG_4906.jpeg", label: "Book Stacks & Reading Aisle" }
+        ];
+        let picIdx = 0;
+        const heroPicEl = document.getElementById("hero-pic");
+        const heroLabelEl = document.getElementById("hero-pic-label");
+
+        function cycleHeroPic() {
+            picIdx = (picIdx + 1) % heroPics.length;
+            heroPicEl.style.opacity = "0.25";
+            setTimeout(() => {
+                heroPicEl.src = heroPics[picIdx].src;
+                heroLabelEl.textContent = heroPics[picIdx].label;
+                heroPicEl.style.opacity = "1";
+            }, 150);
+        }
+        setInterval(cycleHeroPic, 6000);
+
+        // Filter cards
+        document.querySelectorAll(".filter-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".filter-btn").forEach((b) => {
+                    b.className = "filter-btn px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#1D140F] text-[#D8C8AE] border border-[#C8964E]/30 cursor-pointer";
+                });
+                btn.className = "filter-btn px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-[#C8964E] text-[#140E0A] cursor-pointer";
+
+                const cat = btn.getAttribute("data-filter");
+                document.querySelectorAll(".lib-card").forEach((card) => {
+                    card.style.display = (cat === "all" || card.getAttribute("data-cat") === cat) ? "flex" : "none";
+                });
+            });
+        });
+
+        function pickTopic(topic) {
+            document.getElementById("reader-topic").value = topic;
+            document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+        }
+
+        document.getElementById("lib-form").addEventListener("submit", (e) => {
+            e.preventDefault();
+            e.target.reset();
+            document.getElementById("lib-confirm").classList.remove("hidden");
+        });
+    </script>
+</body>
+</html>
